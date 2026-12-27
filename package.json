@@ -1,0 +1,43 @@
+{
+  "name": "saas-news-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:init": "tsx src/init-db.ts",
+    "news:collect": "node --env-file-if-exists=.env --import tsx src/collect.ts",
+    "news:reverify": "tsx src/reverify.ts",
+    "news:process": "node --env-file-if-exists=.env --import tsx src/process-news.ts",
+    "news:tick": "node --env-file-if-exists=.env --import tsx src/tick.ts",
+    "news:email:preview": "node --env-file-if-exists=.env --import tsx src/preview-email.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

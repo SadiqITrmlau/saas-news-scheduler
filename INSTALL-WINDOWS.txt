@@ -1,0 +1,32 @@
+SaaS News Scheduler - Windows setup
+
+Requirements: Node.js 24 or newer (includes npm).
+
+Extract the ZIP and open PowerShell in the saas-news-scheduler folder.
+Run these commands:
+
+npm.cmd ci
+npm.cmd run db:init
+npm.cmd run build
+npm.cmd start
+
+Open http://127.0.0.1:3000 in your browser.
+Press Ctrl+C to stop the dashboard.
+
+Optional automatic AI summaries:
+Copy-Item .env.example .env
+notepad .env
+Set OPENAI_API_KEY to your own API key, save, and restart the app.
+API usage may incur charges.
+
+Optional Windows task for collection every two hours:
+.\scripts\install-task.ps1
+
+The task requires a signed-in user and an awake laptop.
+If the task is already registered on this laptop, do not install it again.
+
+Tests:
+npm.cmd test
+npm.cmd run typecheck
+
+Local data, credentials, dependencies and build output are excluded from this ZIP.
